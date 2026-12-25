@@ -21,6 +21,17 @@ const PORT = process.env.PORT || 3001;
 app.use(express.json());
 app.use(express.static(join(__dirname, 'public')));
 
+
+  // health route for monitoring server status
+app.get('/health', (req, res) => {
+  try{
+    res.status(200).json({ status: 'ok' });
+
+  } catch (error) {
+    res.status(500).json({ status: 'error', message: error.message });
+  }
+});
+
 // API Routes
 app.use('/api/dreams', dreamsRouter);
 
